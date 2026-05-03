@@ -124,13 +124,17 @@ async function callClaude(prompt) {
         'anthropic-dangerous-direct-browser-access': 'true'
       },
       body: JSON.stringify({
-        // model: 'claude-haiku-4-5-20251001',
-        model: 'claude-sonnet-4-6',
+         model: 'claude-haiku-4-5-20251001',
+        // model: 'claude-sonnet-4-6',
         max_tokens: 500,
         messages: [{ role: 'user', content: prompt }]
       })
     });
     const data = await response.json();
+    if (!data.content || !data.content[0]) {
+  console.error('API error:', data);
+  return null;
+}
     return data.content[0].text;
   } catch (error) {
     console.error('callClaude failed:', error);
